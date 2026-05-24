@@ -8,6 +8,8 @@ namespace MulticastDzReceiverr
     {
         UdpClient receiver;
         IPEndPoint remoteEp;
+        string pref = "";
+        List<char> prefs = new List<char>();
 
         public Form1()
         {
@@ -32,7 +34,18 @@ namespace MulticastDzReceiverr
 
                     Invoke(() =>
                     {
-                        textBox1.Text = message;
+                        bool done = false;
+                        foreach(char p in prefs)
+                        {
+                            if (message[pref.Length - 1] == p)
+                            {
+                                done = true;
+                                if (done == false)
+                                {
+                                    textBox1.Text = message;
+                                }
+                            }
+                        }
                     });
                 }
             });
@@ -41,6 +54,16 @@ namespace MulticastDzReceiverr
         private void textBox1_TextChanged(object sender, EventArgs e)
         {
 
+        }
+
+        private void button1_Click(object sender, EventArgs e)
+        {
+            pref = textBox1.Text;
+            string prefh = pref.ToUpper();
+            for(int i=0; i<pref.Length; i++)
+            {
+                prefs.Add(prefh[i]);
+            }
         }
     }
 }
